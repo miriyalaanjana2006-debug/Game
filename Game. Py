@@ -1,0 +1,80 @@
+import random
+
+def rps_ai_game():
+    choices = ["rock", "paper", "scissors"]
+    # AI Memory: Tracking user frequency
+    user_history = {"rock": 0, "paper": 0, "scissors": 0}
+    
+    user_score = 0
+    computer_score = 0
+    
+    print("--- AI-Based Rock, Paper, Scissors ---")
+    print("The AI will learn from your patterns! (Type 'exit' to quit)")
+
+    while True:
+        user_move = input("\nEnter your move (rock/paper/scissors): ").lower()
+
+        if user_move == 'exit':
+            print(f"\nFinal Score - You: {user_score} | AI: {computer_score}")
+            print("Thanks for playing!")
+            break
+
+        if user_move not in choices:
+            print("Invalid move! Please choose rock, paper, or scissors.")
+            continue
+
+        # AI Prediction Logic
+        # Determine which move the user plays most frequently
+        most_frequent_user_move = max(user_history, key=user_history.get)
+        
+        # If no history yet, pick random. Otherwise, pick the counter to their favorite.
+        if sum(user_history.values()) == 0:
+            computer_move = random.choice(choices)
+        else:
+            if most_frequent_user_move == "rock": computer_move = "paper"
+            elif most_frequent_user_move == "paper": computer_move = "scissors"
+            else: computer_move = "rock"
+
+        print(f"AI predicted your pattern. AI chose: {computer_move}")
+
+        # Update user history for next round
+        user_history[user_move] += 1
+
+        # Determine Winner
+        if user_move == computer_move:
+            print("It's a tie!")
+        elif (user_move == "rock" and computer_move == "scissors") or \
+             (user_move == "paper" and computer_move == "rock") or \
+             (user_move == "scissors" and computer_move == "paper"):
+            print("You win this round!")
+            user_score += 1
+        else:
+            print("AI wins this round!")
+            computer_score += 1
+
+        print(f"Scoreboard -> You: {user_score} | AI: {computer_score}")
+
+if __name__ == "__main__":
+    rps_ai_game()
+output:
+--- AI-Based Rock, Paper, Scissors ---
+The AI will learn from your patterns! (Type 'exit' to quit)
+
+Enter your move (rock/paper/scissors): rock
+AI predicted your pattern. AI chose: paper
+AI wins this round!
+Scoreboard -> You: 0 | AI: 1
+
+Enter your move (rock/paper/scissors): rock
+AI predicted your pattern. AI chose: paper
+AI wins this round!
+Scoreboard -> You: 0 | AI: 2
+
+Enter your move (rock/paper/scissors): scissors
+AI predicted your pattern. AI chose: paper
+You win this round!
+Scoreboard -> You: 1 | AI: 2
+
+Enter your move (rock/paper/scissors): exit
+Final Score - You: 1 | AI: 2
+Thanks for playing!
